@@ -63,12 +63,9 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
 }
 .logo {
   display: flex; align-items: center;
-  font-family: var(--D);
-  font-size: 24px;
-  font-weight: 800;
-  color: #FFF;
 }
-.logo span { color: var(--yellow); margin-left: 4px; }
+.logo img { height: 38px; width: auto; }
+.logo span { display: none; }
 .badge {
   background: rgba(245,166,35,0.15);
   border: 1px solid rgba(245,166,35,0.3);
@@ -343,23 +340,20 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
 
   <!-- CAPA -->
   <div class="cover">
+    <div class="cover-photo"></div>
     <div class="cover-overlay"></div>
     <div class="cover-grid"></div>
     <div class="cover-glow"></div>
     <div class="cover-body">
-      <div class="cover-top">
-        <div class="logo">G3 <span>SOLAR</span></div>
-        <div class="badge">Proposta</div>
-      </div>
       <div class="cover-mid">
         <div class="eyebrow">Energia Fotovoltaica</div>
         <div class="cover-h1">Sua própria<br><span class="hl">usina solar,</span><br>pronta.</div>
         <div class="cover-desc">Da engenharia à energização, entregamos um sistema completo, homologado e monitorado — gerando economia real e patrimônio para você.</div>
       </div>
       <div class="cover-meta">
-        <div class="meta-item"><div class="meta-label">Para</div><div class="meta-value">Orlando</div></div>
-        <div class="meta-item"><div class="meta-label">Proposta nº</div><div class="meta-value">015-12/2026</div></div>
-        <div class="meta-item"><div class="meta-label">Data</div><div class="meta-value">15/12/2026</div></div>
+        <div class="meta-item"><div class="meta-label">Para</div><div class="meta-value">{{ nome_cliente }}</div></div>
+        <div class="meta-item"><div class="meta-label">Proposta nº</div><div class="meta-value">{{ numero_proposta }}</div></div>
+        <div class="meta-item"><div class="meta-label">Data</div><div class="meta-value">{{ data_proposta }}</div></div>
       </div>
     </div>
   </div>
@@ -385,10 +379,10 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     <div class="sec-title">Geração de energia</div>
     <div class="sec-sub">Dimensionamento personalizado para o seu perfil de consumo.</div>
     <div class="sys-panel">
-      <div class="sys-m"><div class="sys-val">13,64<span class="sys-unit"> kWp</span></div><div class="sys-lbl">Potência Total</div></div>
-      <div class="sys-m"><div class="sys-val">1650<span class="sys-unit"> kWh</span></div><div class="sys-lbl">Produção Mensal</div></div>
-      <div class="sys-m"><div class="sys-val">1700<span class="sys-unit"> kWh</span></div><div class="sys-lbl">Consumo Médio</div></div>
-      <div class="sys-m"><div class="sys-val">59,40<span class="sys-unit"> m²</span></div><div class="sys-lbl">Área Utilizada</div></div>
+      <div class="sys-m"><div class="sys-val">{{ potencia_kwp }}<span class="sys-unit"> kWp</span></div><div class="sys-lbl">Potência Total</div></div>
+      <div class="sys-m"><div class="sys-val">{{ producao_mensal }}<span class="sys-unit"> kWh</span></div><div class="sys-lbl">Produção Mensal</div></div>
+      <div class="sys-m"><div class="sys-val">{{ consumo_medio }}<span class="sys-unit"> kWh</span></div><div class="sys-lbl">Consumo Médio</div></div>
+      <div class="sys-m"><div class="sys-val">{{ area_sistema }}<span class="sys-unit"> m²</span></div><div class="sys-lbl">Área Utilizada</div></div>
     </div>
   </div>
 
@@ -400,29 +394,29 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     <div class="fin-hero">
       <div>
         <div class="fin-hero-lbl">Economia em 25 anos</div>
-        <div class="fin-hero-val">R$ 1.667.703,74</div>
+        <div class="fin-hero-val">R$ {{ economia_25anos }}</div>
         <div class="fin-hero-sub">Projeção com reajuste de 10% a.a. na tarifa de energia</div>
       </div>
       <div class="fin-pill-row">
         <div>
-          <div class="fin-pill">2 anos e 5 meses</div>
+          <div class="fin-pill">{{ payback_texto }}</div>
           <div class="fin-pill-lbl" style="margin-top:6px">Payback estimado</div>
         </div>
       </div>
     </div>
     <div class="fin-cards">
-      <div class="fin-card"><div class="fin-card-lbl">Economia mensal</div><div class="fin-card-val">R$ 1.534,50</div><div class="fin-card-sub">1º ano · geração + créditos</div></div>
-      <div class="fin-card"><div class="fin-card-lbl">Rentabilidade</div><div class="fin-card-val">3,50% a.m.</div><div class="fin-card-sub">Retorno no 1º ano</div></div>
+      <div class="fin-card"><div class="fin-card-lbl">Economia mensal</div><div class="fin-card-val">R$ {{ economia_mensal }}</div><div class="fin-card-sub">1º ano · geração + créditos</div></div>
+      <div class="fin-card"><div class="fin-card-lbl">Rentabilidade</div><div class="fin-card-val">{{ rentab_1ano }}% a.m.</div><div class="fin-card-sub">Retorno no 1º ano</div></div>
     </div>
     <table class="fin-table">
       <thead><tr><th>Indicador</th><th style="text-align:right">Valor</th></tr></thead>
       <tbody>
-        <tr><td>kWh autoconsumo (1º ano)</td><td>R$ 1,14</td></tr>
-        <tr><td>kWh injetado (1º ano)</td><td>R$ 0,84</td></tr>
-        <tr><td>Fio-B (1º ano)</td><td>R$ 0,18</td></tr>
-        <tr><td>Reajuste anual de energia</td><td>10,0% a.a.</td></tr>
-        <tr><td>Consumo instantâneo</td><td>30,0%</td></tr>
-        <tr><td>Economia total (1º ano)</td><td>R$ 18.414,00</td></tr>
+        <tr><td>kWh autoconsumo (1º ano)</td><td>R$ {{ valor_kwh }}</td></tr>
+        <tr><td>kWh injetado (1º ano)</td><td>R$ {{ valor_kwh_desc }}</td></tr>
+        <tr><td>Fio-B (1º ano)</td><td>R$ {{ valor_fiob }}</td></tr>
+        <tr><td>Reajuste anual de energia</td><td>{{ reajuste_anual }}% a.a.</td></tr>
+        <tr><td>Consumo instantâneo</td><td>{{ cons_instantaneo }}%</td></tr>
+        <tr><td>Economia total (1º ano)</td><td>R$ {{ economia_total_1ano }}</td></tr>
       </tbody>
     </table>
   </div>
@@ -432,17 +426,10 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     <div class="sec-eye">Composição</div>
     <div class="sec-title">Equipamentos</div>
     <div class="sec-sub">Produtos de alto desempenho, com tecnologia de ponta e garantia assegurada.</div>
-    <div class="eq-list">
-      <div class="eq-row"><div class="eq-num">I</div><div class="eq-desc">Módulo Fotovoltaico 620W Bifacial Frame Composto N-Type</div><div class="eq-qty">22 un</div></div>
-      <div class="eq-row"><div class="eq-num">II</div><div class="eq-desc">Inversor String Central Homologado — com acessórios</div><div class="eq-qty">1 un</div></div>
-      <div class="eq-row"><div class="eq-num">III</div><div class="eq-desc">String Box CC c/ DPS</div><div class="eq-qty">1 un</div></div>
-      <div class="eq-row"><div class="eq-num">IV</div><div class="eq-desc">String Box CA c/ DJ DPS</div><div class="eq-qty">1 un</div></div>
-      <div class="eq-row"><div class="eq-num">V</div><div class="eq-desc">Cabo Solar CC Vermelho 4,00 mm² — 25 m</div><div class="eq-qty">4 un</div></div>
-      <div class="eq-row"><div class="eq-num">VI</div><div class="eq-desc">Cabo Solar CC Preto 4,00 mm² — 25 m</div><div class="eq-qty">4 un</div></div>
-      <div class="eq-row"><div class="eq-num">VII</div><div class="eq-desc">Par Conector MC4 para Sistema Fotovoltaico (cabo 2,5/4/6 mm²)</div><div class="eq-qty">22 un</div></div>
-      <div class="eq-row"><div class="eq-num">VIII</div><div class="eq-desc">Placa de Geração Própria Metálica Padrão</div><div class="eq-qty">1 un</div></div>
-      <div class="eq-row"><div class="eq-num">IX</div><div class="eq-desc">Material de Infraestrutura (tubulação e fiação CA)</div><div class="eq-qty">—</div></div>
-      <div class="eq-row"><div class="eq-num">X</div><div class="eq-desc">Kit Inst. 04 Módulos 620W Metálico — com 4 Perfil 2,4 m H38</div><div class="eq-qty">6 un</div></div>
+                            <div class="eq-list">
+      {% for item in equipamentos %}
+      <div class="eq-row"><div class="eq-num">{{ item.num }}</div><div class="eq-desc">{{ item.desc }}</div><div class="eq-qty">{{ item.qty }}</div></div>
+      {% endfor %}
     </div>
     <div class="warranty">
       <div class="wcard"><div class="wyears">30</div><span class="wunit">anos</span><div class="wdesc">Eficiência linear dos módulos</div></div>
@@ -459,12 +446,12 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     <div class="sec-sub">Sistema completo com fornecimento, instalação, homologação e monitoramento inclusos.</div>
     <div class="inv-main">
       <div class="inv-main-lbl">Investimento Total</div>
-      <div class="inv-main-val">R$ 43.800,00</div>
+      <div class="inv-main-val">R$ {{ custo_total }}</div>
       <div class="inv-main-sub">Sistema completo · Tudo incluído</div>
     </div>
     <div class="inv-opts">
-      <div class="inv-opt"><div class="inv-opt-lbl">À Vista</div><div class="inv-opt-val">R$ 43.800,00</div><div class="inv-opt-sub">Pagamento único</div></div>
-      <div class="inv-opt"><div class="inv-opt-lbl">Cartão de Crédito (12×)</div><div class="inv-opt-val">12× R$ 4.161,00</div><div class="inv-opt-sub">Sujeito a juros da operadora</div></div>
+      <div class="inv-opt"><div class="inv-opt-lbl">À Vista</div><div class="inv-opt-val">R$ {{ custo_total }}</div><div class="inv-opt-sub">Pagamento único</div></div>
+      <div class="inv-opt"><div class="inv-opt-lbl">Cartão de Crédito (12×)</div><div class="inv-opt-val">12× R$ {{ parcela_12x }}</div><div class="inv-opt-sub">Sujeito a juros da operadora</div></div>
     </div>
   </div>
 
@@ -488,9 +475,9 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
 
   <!-- FOOTER -->
   <div class="footer">
-    <div class="footer-brand">G3 <span>SOLAR</span></div>
     <div class="footer-addr">R. T-30, 2515 – Sala 910 · Ed. Walk Bueno · St. Bueno · Goiânia/GO · Fone: (62) 99164-1354</div>
   </div>
+
 
 <style>
   @media print {
@@ -522,11 +509,17 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     box-shadow: 0 10px 32px rgba(0,0,0,0.36);
   }
   #btn-pdf:active { transform: translateY(0); }
+  #btn-pdf svg { width: 20px; height: 20px; flex-shrink: 0; }
 </style>
 
 <button id="btn-pdf" onclick="window.print()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V2h12v7"/><rect x="6" y="17" width="12" height="5" rx="1"/>
+    <path d="M6 13H4a2 2 0 0 0-2 2v4h4"/>
+    <path d="M18 13h2a2 2 0 0 1 2 2v4h-4"/>
+    <circle cx="18" cy="15" r="1" fill="currentColor" stroke="none"/>
+  </svg>
   Gerar PDF
 </button>
 </body>
 </html>
-```[cite: 1]
