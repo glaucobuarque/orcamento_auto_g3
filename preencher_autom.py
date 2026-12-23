@@ -49,7 +49,7 @@ with col4:
         step=5,
     )
     # Geração proporcional por módulo (referência: 75 kWh/mês para placa de 620W ≈ 120,97 kWh/kWp/mês)
-    geracao_por_placa = 75.0 * (potencia_placa / 620.0)
+    geracao_por_placa = 62.5 * (potencia_placa / 620.0)
 
     qtd_paineis = st.number_input(
         "Qtd. Módulos",
@@ -119,7 +119,7 @@ with col6:
 
     ger_estimada = int(round(qtd_paineis * geracao_por_placa))
     ger_sistema = st.number_input(
-        "Geração Estimada do Sistema (kWh/mês)",
+        "Geração Máxima Estimada do Sistema (kWh/mês)",
         value=ger_estimada,
         disabled=True,
     )
