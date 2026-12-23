@@ -279,6 +279,31 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
 }
 .inv-opt-sub { font-size: 11px; color: rgba(255,255,255,0.3); }
 
+/* ── OBSERVAÇÕES ── */
+.obs-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 3px solid var(--yellow);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+.obs-title {
+  font-family: var(--D);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+.obs-txt {
+  font-size: 13px;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
 /* ── CTA ── */
 .cta-sec { background: var(--navy); padding: 0 24px 48px; }
 .valid-bar {
@@ -426,7 +451,7 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
     <div class="sec-eye">Composição</div>
     <div class="sec-title">Equipamentos</div>
     <div class="sec-sub">Produtos de alto desempenho, com tecnologia de ponta e garantia assegurada.</div>
-                            <div class="eq-list">
+    <div class="eq-list">
       {% for item in equipamentos %}
       <div class="eq-row"><div class="eq-num">{{ item.num }}</div><div class="eq-desc">{{ item.desc }}</div><div class="eq-qty">{{ item.qty }}</div></div>
       {% endfor %}
@@ -453,6 +478,12 @@ body { font-family: var(--B); background: var(--white); color: var(--navy); marg
       <div class="inv-opt"><div class="inv-opt-lbl">À Vista</div><div class="inv-opt-val">R$ {{ custo_total }}</div><div class="inv-opt-sub">Pagamento único</div></div>
       <div class="inv-opt"><div class="inv-opt-lbl">Cartão de Crédito (12×)</div><div class="inv-opt-val">12× R$ {{ parcela_12x }}</div><div class="inv-opt-sub">Sujeito a juros da operadora</div></div>
     </div>
+    {% if observacoes %}
+    <div class="obs-box">
+      <div class="obs-title">Observações e Ressalvas</div>
+      <div class="obs-txt">{{ observacoes }}</div>
+    </div>
+    {% endif %}
   </div>
 
   <!-- CTA -->
